@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Network Operation and Management – CET262</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🌐</div>
+      <div>
+        <h1 id="courseTitle">Network Operation and Management – CET262</h1>
+        <p id="courseSubtitle">Interactive Final Revision Guide</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <label class="search-wrap" for="searchInput">
+        <span>Search</span>
+        <input id="searchInput" type="search" placeholder="Search OSI, BGP, CAPWAP, QoS..." />
+      </label>
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <section class="progress-card">
+        <h2>Revision Progress</h2>
+        <div class="progress-meta">
+          <span id="progressText">0% complete</span>
+          <span id="completedCount">0 / 0 lectures</span>
+        </div>
+        <div class="progress-track" aria-label="Course completion progress">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+      </section>
+
+      <nav aria-label="Lecture navigation">
+        <h2>Lectures</h2>
+        <div id="lectureList" class="lecture-list"></div>
+      </nav>
+
+      <section class="side-tools">
+        <button id="showAllBtn" class="tool-btn" type="button">🏠 Home</button>
+        <button id="openQuizBtn" class="tool-btn" type="button">🧠 Start Quiz</button>
+        <button id="clearProgressBtn" class="tool-btn danger" type="button">🗑 Reset Progress</button>
+      </section>
+    </aside>
+
+    <main id="mainContent" class="content" tabindex="-1">
+      <section id="homeView" class="home">
+        <div class="hero">
+          <div>
+            <span class="badge hot">FINAL EXAM FOCUS</span>
+            <h2>Master CET262 from zero to exam-ready 🚀</h2>
+            <p id="courseOverview"></p>
+          </div>
+          <div class="hero-diagram" aria-label="Networking revision diagram">
+            <div class="node router">Router</div>
+            <div class="line"></div>
+            <div class="node switch">Switch</div>
+            <div class="line"></div>
+            <div class="node cloud">Cloud</div>
+          </div>
+        </div>
+
+        <section>
+          <div class="section-heading">
+            <h2>Lecture Cards</h2>
+            <p>Open a lecture, revise key concepts, then mark it complete.</p>
+          </div>
+          <div id="lectureCards" class="cards-grid"></div>
+        </section>
+
+        <section>
+          <div class="section-heading">
+            <h2>High-Priority Cheat Sheet</h2>
+            <p>Repeated question-bank facts you should memorize.</p>
+          </div>
+          <div id="cheatSheetContainer" class="cheat-grid"></div>
+        </section>
+
+        <section>
+          <div class="section-heading">
+            <h2>Flashcards</h2>
+            <p>Click each card to reveal the answer.</p>
+          </div>
+          <div id="flashcardsContainer" class="flash-grid"></div>
+        </section>
+      </section>
+
+      <section id="lectureView" class="lecture-view hidden"></section>
+      <section id="searchResults" class="search-results hidden"></section>
+    </main>
+  </div>
+
+  <footer class="app-footer">
+    <p>Network Operation and Management – CET262 • Offline HTML/CSS/JS revision website</p>
+  </footer>
+
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top">↑</button>
+
+  <div id="quizModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="quizTitle">Mini Quiz</h2>
+        <button id="closeQuizBtn" class="icon-btn" type="button" aria-label="Close quiz">✕</button>
+      </div>
+      <div id="quizBody"></div>
+      <div class="quiz-actions">
+        <button id="submitQuizBtn" class="primary-btn" type="button">Submit Quiz</button>
+        <button id="nextQuizBtn" class="secondary-btn" type="button">New Quiz</button>
+      </div>
+      <div id="quizScore" class="quiz-score" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

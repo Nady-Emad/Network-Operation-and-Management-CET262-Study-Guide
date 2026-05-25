@@ -1,0 +1,1446 @@
+{
+  "courseTitle": "Network Operation and Management – CET262",
+  "courseSubtitle": "Interactive Final Revision Guide",
+  "courseOverview": "This offline revision website explains the CET262 course lecture by lecture in simple English. It focuses on repeated question-bank concepts: OSI and TCP/IP models, routing, RIP, EIGRP, OSPF, BGP, QoS, WLAN security, CAPWAP, cloud computing, virtualization, and SDN.",
+  "lectures": [
+    {
+      "lectureId": "lecture1",
+      "title": "Lecture 1 — Network Basics",
+      "introduction": "This lecture builds the foundation. A network moves data between devices using agreed rules, layered models, devices, media, and topologies.",
+      "objectives": [
+        "Identify common forms of data representation.",
+        "Compare simplex, half-duplex, and full-duplex communication.",
+        "Explain protocols, standards, OSI layers, TCP/IP layers, and ARP.",
+        "Recognize common network topologies, network types, transmission media, and devices."
+      ],
+      "summary": "Lecture 1 is mainly about the language of networking. Memorize OSI layers, TCP/IP layers, PDU names, ARP function, topology differences, and which devices work at which layer.",
+      "topics": [
+        {
+          "name": "Data Representation",
+          "explanation": "Data is raw facts that can be processed into useful information. In networks, data may be text, numbers, images, audio, or video. Before transmission, data is represented as bits so devices can send it as electrical, optical, or radio signals.",
+          "points": [
+            "Text can be represented using ASCII or Unicode.",
+            "Images are represented as pixels and bit patterns.",
+            "Audio and video are time-sensitive because delay affects user experience."
+          ]
+        },
+        {
+          "name": "Data Flow",
+          "explanation": "Data flow describes the direction in which devices can send and receive information.",
+          "points": [
+            "Simplex: one direction only, such as keyboard to computer.",
+            "Half-duplex: both directions, but not at the same time, such as walkie-talkie.",
+            "Full-duplex: both directions at the same time, such as a phone call."
+          ]
+        },
+        {
+          "name": "Protocols and Standards",
+          "explanation": "A protocol is a set of rules that defines what is communicated, how it is communicated, and when it is communicated. Standards make devices from different vendors interoperable.",
+          "points": [
+            "Syntax means format or structure.",
+            "Semantics means meaning and action.",
+            "Timing means when and how fast data is sent."
+          ]
+        },
+        {
+          "name": "OSI Model",
+          "explanation": "The OSI model divides network communication into seven layers. It is a reference model used to understand functions and troubleshooting points.",
+          "points": [
+            "Application: network services to applications.",
+            "Presentation: translation, compression, encryption.",
+            "Session: establishes, maintains, and terminates sessions.",
+            "Transport: end-to-end delivery, ports, segmentation.",
+            "Network: logical addressing and routing.",
+            "Data Link: MAC addressing, framing, node-to-node delivery.",
+            "Physical: bits, cables, signals, connectors."
+          ]
+        },
+        {
+          "name": "TCP/IP Model",
+          "explanation": "The TCP/IP model is the practical internet model. It has four layers: Application, Transport, Internet, and Network Access.",
+          "points": [
+            "TCP/IP Network Access combines OSI Data Link and Physical.",
+            "TCP/IP Internet layer maps mainly to OSI Network layer.",
+            "IP is used at the Internet layer."
+          ]
+        },
+        {
+          "name": "ARP",
+          "explanation": "Address Resolution Protocol resolves an IPv4 address to a MAC address on the local network. It is essential because Ethernet delivery uses MAC addresses, while routing decisions use IP addresses.",
+          "points": [
+            "Question-bank focus: ARP resolves IP address to MAC address.",
+            "ARP is local to the broadcast domain.",
+            "DNS resolves names to IP addresses; ARP resolves IP addresses to MAC addresses."
+          ]
+        },
+        {
+          "name": "Topologies and Network Types",
+          "explanation": "A topology describes how devices are arranged. LAN covers a small area, WAN covers large geographic areas, MAN covers a city area, and PAN covers personal short-range devices.",
+          "points": [
+            "Bus uses a backbone cable.",
+            "Mesh provides high redundancy.",
+            "Star is common because devices connect through a central switch.",
+            "Hybrid combines two or more topologies."
+          ]
+        },
+        {
+          "name": "Transmission Media and Devices",
+          "explanation": "Guided media uses physical cables such as twisted pair, coaxial, and fiber. Unguided media uses wireless signals such as radio waves, microwave, and infrared.",
+          "points": [
+            "Repeater and hub operate at the Physical layer.",
+            "Switch mainly uses MAC addresses at Layer 2.",
+            "Router forwards packets between networks using IP addresses."
+          ]
+        }
+      ],
+      "definitions": [
+        { "term": "Protocol", "definition": "A rule set that controls communication between network entities." },
+        { "term": "Standard", "definition": "A formal or accepted guideline that ensures interoperability between systems." },
+        { "term": "PDU", "definition": "Protocol Data Unit; the name of data at a specific layer, such as segment, packet, frame, or bits." },
+        { "term": "ARP", "definition": "A protocol that maps IPv4 addresses to MAC addresses." },
+        { "term": "MAC Address", "definition": "A Layer 2 physical address used for local network delivery." },
+        { "term": "IP Address", "definition": "A Layer 3 logical address used for routing between networks." }
+      ],
+      "diagrams": [
+        {
+          "type": "stack",
+          "title": "OSI 7-Layer Stack",
+          "layers": [
+            { "name": "7 Application", "note": "HTTP, FTP, DNS, SNMP" },
+            { "name": "6 Presentation", "note": "Encryption, compression, translation" },
+            { "name": "5 Session", "note": "Session control" },
+            { "name": "4 Transport", "note": "TCP/UDP, ports, segments" },
+            { "name": "3 Network", "note": "IP routing, packets" },
+            { "name": "2 Data Link", "note": "MAC, frames, switches" },
+            { "name": "1 Physical", "note": "Bits, cables, signals" }
+          ]
+        },
+        {
+          "type": "stack",
+          "title": "TCP/IP Model",
+          "layers": [
+            { "name": "Application", "note": "HTTP, FTP, DNS, SMTP, SNMP" },
+            { "name": "Transport", "note": "TCP and UDP" },
+            { "name": "Internet", "note": "IP, ICMP, ARP" },
+            { "name": "Network Access", "note": "Ethernet, Wi-Fi, physical media" }
+          ]
+        },
+        {
+          "type": "flow",
+          "title": "Encapsulation Flow",
+          "items": ["Data", "Segment", "Packet", "Frame", "Bits"]
+        }
+      ],
+      "tables": [
+        {
+          "title": "OSI Layer Exam Table",
+          "headers": ["Layer", "Main Function", "PDU", "Example"],
+          "rows": [
+            ["Application", "Network services to applications", "Data", "HTTP, FTP, DNS"],
+            ["Presentation", "Translation, encryption, compression", "Data", "JPEG, TLS concept"],
+            ["Session", "Starts and ends sessions", "Data", "Session control"],
+            ["Transport", "End-to-end delivery and ports", "Segment", "TCP, UDP"],
+            ["Network", "Routing and logical addressing", "Packet", "IP, router"],
+            ["Data Link", "Frames and MAC addressing", "Frame", "Switch, Ethernet"],
+            ["Physical", "Signals and bit transmission", "Bits", "Repeater, cable"]
+          ]
+        },
+        {
+          "title": "Data Flow Modes",
+          "headers": ["Mode", "Direction", "Example", "Exam Memory"],
+          "rows": [
+            ["Simplex", "One direction only", "Monitor receiving display data", "One-way street"],
+            ["Half-Duplex", "Both directions, not simultaneously", "Walkie-talkie", "Take turns"],
+            ["Full-Duplex", "Both directions simultaneously", "Phone call", "Talk and listen together"]
+          ]
+        },
+        {
+          "title": "Guided vs Unguided Media",
+          "headers": ["Type", "Examples", "Important Note"],
+          "rows": [
+            ["Guided", "Twisted pair, coaxial, fiber optic", "Uses physical path"],
+            ["Unguided", "Radio waves, microwave, infrared", "Uses wireless propagation"]
+          ]
+        }
+      ],
+      "examples": [
+        "When a host knows the destination IP but not the destination MAC on the LAN, it uses ARP.",
+        "A switch forwards frames using MAC addresses; a router forwards packets using IP addresses.",
+        "Fiber optic cable is guided media; microwave is unguided media."
+      ],
+      "commands": [
+        { "command": "show ip route", "description": "Displays the router routing table." },
+        { "command": "show arp", "description": "Displays the ARP table that maps IP addresses to MAC addresses." },
+        { "command": "show interfaces", "description": "Displays interface status, bandwidth, delay, errors, and hardware information." }
+      ],
+      "examTips": [
+        "ARP resolves IP addresses to MAC addresses.",
+        "Physical layer transmits bits and handles physical connection.",
+        "Data Link layer is responsible for node-to-node delivery and framing.",
+        "Transport layer PDU is segment.",
+        "TCP/IP Network Access combines OSI Data Link and Physical layers."
+      ],
+      "commonMistakes": [
+        "Do not confuse DNS with ARP: DNS maps names to IPs; ARP maps IPs to MACs.",
+        "Do not say a router uses MAC addresses to route between networks; routing is based on IP.",
+        "Do not confuse full-duplex with half-duplex."
+      ],
+      "rememberPoints": [
+        "Please Do Not Throw Sausage Pizza Away = Physical, Data Link, Network, Transport, Session, Presentation, Application.",
+        "All People Seem To Need Data Processing = Application to Physical order.",
+        "Packets are Layer 3; frames are Layer 2; bits are Layer 1."
+      ],
+      "cheatSheet": [
+        "OSI has 7 layers; TCP/IP commonly has 4 layers.",
+        "Transport Layer PDU = Segment.",
+        "Network Layer PDU = Packet.",
+        "Data Link Layer PDU = Frame.",
+        "Physical Layer PDU = Bits.",
+        "ARP resolves IP to MAC."
+      ],
+      "quizQuestions": [
+        {
+          "question": "Which OSI layer is responsible for bit transmission?",
+          "options": ["Application", "Transport", "Data Link", "Physical"],
+          "answer": "Physical",
+          "explanation": "The Physical layer transmits raw bits over media."
+        },
+        {
+          "question": "What does ARP resolve?",
+          "options": ["Domain name to IP", "IP to MAC", "MAC to DNS", "Port to protocol"],
+          "answer": "IP to MAC",
+          "explanation": "ARP finds the MAC address associated with an IPv4 address on the local network."
+        },
+        {
+          "question": "Which mode allows both devices to transmit at the same time?",
+          "options": ["Simplex", "Half-Duplex", "Full-Duplex", "Unidirectional"],
+          "answer": "Full-Duplex",
+          "explanation": "Full-duplex communication supports simultaneous send and receive."
+        },
+        {
+          "question": "Which device connects different networks?",
+          "options": ["Router", "Repeater", "Hub", "Patch panel"],
+          "answer": "Router",
+          "explanation": "Routers use Layer 3 IP addresses to forward packets between networks."
+        }
+      ],
+      "flashcards": [
+        { "front": "What does ARP do?", "back": "It resolves an IPv4 address to a MAC address." },
+        { "front": "What is the Transport layer PDU?", "back": "Segment." },
+        { "front": "What is the Network layer PDU?", "back": "Packet." },
+        { "front": "Which OSI layer handles encryption and compression?", "back": "Presentation layer." }
+      ],
+      "keyPorts": [],
+      "keyProtocols": ["ARP", "IP", "TCP", "UDP", "HTTP", "FTP", "DNS", "SNMP"]
+    },
+    {
+      "lectureId": "lecture2",
+      "title": "Lecture 2 — Routing Fundamentals",
+      "introduction": "Routing is the process of selecting a path for packets from a source network to a destination network.",
+      "objectives": [
+        "Explain what routers do.",
+        "Configure and understand static routes and default routes.",
+        "Compare static and dynamic routing.",
+        "Read basic routing table entries and next-hop information."
+      ],
+      "summary": "Routing fundamentals focus on how routers learn networks. Static routing is manual and predictable but does not scale. Dynamic routing adapts automatically. A default route matches unknown destinations.",
+      "topics": [
+        {
+          "name": "Routing Concept",
+          "explanation": "A router forwards packets between networks. It checks the destination IP address, searches the routing table, selects the best matching route, and forwards the packet to the next hop or exit interface.",
+          "points": [
+            "Routers know directly connected networks automatically.",
+            "Remote networks must be learned manually or dynamically.",
+            "The routing table is the router decision database."
+          ]
+        },
+        {
+          "name": "Static Routing",
+          "explanation": "Static routing requires the administrator to manually add routes. It is simple and secure for small networks but difficult to maintain in large or changing networks.",
+          "points": [
+            "Static routes do not automatically adapt to failures.",
+            "Each direction needs a route unless a default route or dynamic routing covers it.",
+            "The next hop is the neighboring router IP where traffic is sent."
+          ]
+        },
+        {
+          "name": "Dynamic Routing",
+          "explanation": "Dynamic routing protocols allow routers to exchange routing information automatically. They are better for larger networks because they adapt to topology changes.",
+          "points": [
+            "Dynamic routing supports convergence after changes.",
+            "Convergence means all routers have consistent routing information.",
+            "Examples include RIP, EIGRP, and OSPF."
+          ]
+        },
+        {
+          "name": "Default Route",
+          "explanation": "A default route is used when the router has no more specific route to the destination. It is commonly used to send traffic toward the internet or upstream ISP.",
+          "points": [
+            "Default IPv4 route uses 0.0.0.0 0.0.0.0.",
+            "It means all networks and all masks.",
+            "It prevents the need to list every internet route in a small router."
+          ]
+        },
+        {
+          "name": "show ip route",
+          "explanation": "The show ip route command displays the routing table. It shows route source codes, destination networks, administrative distance, metric, next hop, and exit interface.",
+          "points": [
+            "C = connected route.",
+            "S = static route.",
+            "R = RIP route.",
+            "O = OSPF route.",
+            "D = EIGRP route."
+          ]
+        }
+      ],
+      "definitions": [
+        { "term": "Routing Table", "definition": "A database of known routes used by a router to forward packets." },
+        { "term": "Next Hop", "definition": "The neighboring router IP address where packets are sent next." },
+        { "term": "Static Route", "definition": "A manually configured route." },
+        { "term": "Dynamic Route", "definition": "A route learned through a routing protocol." },
+        { "term": "Default Route", "definition": "A route used when no specific match exists." },
+        { "term": "Convergence", "definition": "The state where routers have consistent, updated routing information." }
+      ],
+      "diagrams": [
+        {
+          "type": "flow",
+          "title": "Routing Decision Flow",
+          "items": ["Packet arrives", "Check destination IP", "Search routing table", "Choose best match", "Forward to next hop"]
+        },
+        {
+          "type": "cloud",
+          "title": "Static Route Topology",
+          "items": ["LAN A", "R1", "R2", "LAN B"]
+        }
+      ],
+      "tables": [
+        {
+          "title": "Static vs Dynamic Routing",
+          "headers": ["Feature", "Static Routing", "Dynamic Routing"],
+          "rows": [
+            ["Configuration", "Manual", "Automatic using routing protocol"],
+            ["Scalability", "Poor for large networks", "Good for large networks"],
+            ["Failure reaction", "Does not adapt automatically", "Can adapt after convergence"],
+            ["Overhead", "Low protocol overhead", "Uses CPU, memory, and bandwidth"],
+            ["Best use", "Small, stable networks", "Medium and large changing networks"]
+          ]
+        },
+        {
+          "title": "Common Routing Table Codes",
+          "headers": ["Code", "Meaning", "Protocol"],
+          "rows": [
+            ["C", "Directly connected", "Interface route"],
+            ["S", "Static", "Manual route"],
+            ["R", "RIP", "Distance vector"],
+            ["O", "OSPF", "Link-state"],
+            ["D", "EIGRP", "Advanced distance vector"]
+          ]
+        }
+      ],
+      "examples": [
+        "If R1 must reach 192.168.20.0/24 through R2 at 192.168.1.2, configure: ip route 192.168.20.0 255.255.255.0 192.168.1.2",
+        "A home router commonly uses a default route toward the ISP.",
+        "If no route exists and no default route exists, the router drops the packet."
+      ],
+      "commands": [
+        { "command": "ip route 192.168.20.0 255.255.255.0 192.168.1.2", "description": "Creates a static route to network 192.168.20.0/24 through next hop 192.168.1.2." },
+        { "command": "ip route 0.0.0.0 0.0.0.0 1.2.3.1", "description": "Creates a default route through next hop 1.2.3.1." },
+        { "command": "show ip route", "description": "Displays the routing table." },
+        { "command": "ping 192.168.20.1", "description": "Tests reachability to a destination IP." }
+      ],
+      "examTips": [
+        "A default route sends packets to destinations not explicitly listed in the routing table.",
+        "Static routing is manually configured.",
+        "Dynamic routing automatically adapts to topology changes.",
+        "Next-hop IP is the neighboring router IP address where packets should be sent.",
+        "show ip route displays the routing table."
+      ],
+      "commonMistakes": [
+        "Do not forget return routes in static routing.",
+        "Do not confuse default gateway on a host with default route on a router.",
+        "Do not assume static routing adapts to failures automatically."
+      ],
+      "rememberPoints": [
+        "Static = you type it.",
+        "Dynamic = routers learn it.",
+        "Default route = last resort route."
+      ],
+      "cheatSheet": [
+        "Static routing requires manual route entry.",
+        "Default route = 0.0.0.0 0.0.0.0.",
+        "show ip route displays the routing table.",
+        "Next hop is the neighboring router IP."
+      ],
+      "quizQuestions": [
+        {
+          "question": "Which routing type requires manual route entry?",
+          "options": ["Static", "Dynamic", "Adaptive", "OSPF"],
+          "answer": "Static",
+          "explanation": "Static routes are manually configured by the administrator."
+        },
+        {
+          "question": "What does 0.0.0.0 0.0.0.0 represent in a default route?",
+          "options": ["Localhost", "All networks and all masks", "Only private networks", "Broadcast"],
+          "answer": "All networks and all masks",
+          "explanation": "A default route matches any destination that has no better match."
+        },
+        {
+          "question": "Which command displays the routing table?",
+          "options": ["show interfaces", "show ip route", "show arp", "show vlan"],
+          "answer": "show ip route",
+          "explanation": "show ip route displays routing table entries."
+        },
+        {
+          "question": "What is convergence?",
+          "options": ["All routers have the same routing information", "A cable is unplugged", "A switch learns MAC addresses", "A host receives DNS"],
+          "answer": "All routers have the same routing information",
+          "explanation": "A converged network has consistent routing information after changes."
+        }
+      ],
+      "flashcards": [
+        { "front": "What is a default route?", "back": "A route used when no more specific route exists." },
+        { "front": "What command displays the routing table?", "back": "show ip route." },
+        { "front": "What is the next hop?", "back": "The neighboring router IP address where traffic is sent next." },
+        { "front": "Static vs dynamic routing?", "back": "Static is manual; dynamic is learned automatically by routing protocols." }
+      ],
+      "keyPorts": [],
+      "keyProtocols": ["RIP", "EIGRP", "OSPF", "IP"]
+    },
+    {
+      "lectureId": "lecture3",
+      "title": "Lecture 3 — Routing Protocols",
+      "introduction": "This lecture explains the major internal routing protocols used in enterprise networks: RIP v2, EIGRP, and OSPF.",
+      "objectives": [
+        "Explain RIP v2 operation and its hop-count metric.",
+        "Identify RIP UDP port 520.",
+        "Explain EIGRP metrics and configuration basics.",
+        "Explain OSPF link-state routing, Dijkstra algorithm, LSAs, and areas."
+      ],
+      "summary": "RIP is simple and uses hop count. EIGRP uses bandwidth and delay by default. OSPF is link-state, uses LSAs, areas, and Dijkstra SPF to build best paths.",
+      "topics": [
+        {
+          "name": "RIP v2",
+          "explanation": "RIP version 2 is a distance-vector routing protocol. It improves RIP v1 by supporting classless addressing, subnet masks, next-hop information, authentication, and multicast updates.",
+          "points": [
+            "RIP uses hop count as its metric.",
+            "Maximum valid hop count is 15; 16 means unreachable.",
+            "RIP uses UDP port 520.",
+            "RIPv2 multicasts updates to 224.0.0.9."
+          ]
+        },
+        {
+          "name": "EIGRP",
+          "explanation": "EIGRP is an advanced distance-vector Cisco routing protocol. It exchanges routing information efficiently and sends updates only when changes occur.",
+          "points": [
+            "Default EIGRP metric uses bandwidth and delay.",
+            "Reliability, load, and MTU are considered metric components but are off by default.",
+            "Memory aid: Big Dogs Really Like Me = Bandwidth, Delay, Reliability, Load, MTU.",
+            "EIGRP route code in show ip route is D."
+          ]
+        },
+        {
+          "name": "OSPF",
+          "explanation": "OSPF is a link-state Interior Gateway Protocol. Routers build a link-state database, run Dijkstra's Shortest Path First algorithm, and calculate the best routes.",
+          "points": [
+            "OSPF uses areas for scalability.",
+            "Area 0 is the backbone area.",
+            "LSAs advertise link-state information.",
+            "OSPF route code in show ip route is O."
+          ]
+        },
+        {
+          "name": "Link-State Routing",
+          "explanation": "In link-state routing, each router understands the topology of the area. It uses LSAs to build a map and then calculates best paths using Dijkstra's algorithm.",
+          "points": [
+            "Routers discover neighbors.",
+            "Routers exchange LSAs.",
+            "Routers build the LSDB.",
+            "Routers run SPF to build the routing table."
+          ]
+        }
+      ],
+      "definitions": [
+        { "term": "Distance Vector", "definition": "A routing approach where routers share route information with neighbors." },
+        { "term": "Hop Count", "definition": "The number of routers a packet must pass through." },
+        { "term": "EIGRP Metric", "definition": "A route calculation based mainly on bandwidth and delay by default." },
+        { "term": "OSPF", "definition": "Open Shortest Path First, a link-state IGP." },
+        { "term": "LSA", "definition": "Link-State Advertisement used by OSPF to describe topology information." },
+        { "term": "Dijkstra Algorithm", "definition": "The SPF algorithm used by OSPF to calculate shortest paths." }
+      ],
+      "diagrams": [
+        {
+          "type": "flow",
+          "title": "OSPF Process",
+          "items": ["Discover neighbors", "Exchange LSAs", "Build LSDB", "Run Dijkstra SPF", "Install best routes"]
+        },
+        {
+          "type": "flow",
+          "title": "RIP Decision",
+          "items": ["Receive update", "Count hops", "Choose lowest hop count", "Install route"]
+        }
+      ],
+      "tables": [
+        {
+          "title": "RIP vs EIGRP vs OSPF",
+          "headers": ["Feature", "RIP v2", "EIGRP", "OSPF"],
+          "rows": [
+            ["Type", "Distance vector", "Advanced distance vector", "Link-state"],
+            ["Metric", "Hop count", "Bandwidth + Delay by default", "Cost"],
+            ["Exam port", "UDP 520", "No TCP/UDP port focus", "IP protocol 89"],
+            ["Scalability", "Small networks", "Medium/large Cisco networks", "Large hierarchical networks"],
+            ["Key memory", "16 is unreachable", "Big Dogs Really Like Me", "LSA + Dijkstra"]
+          ]
+        },
+        {
+          "title": "EIGRP Metric Components",
+          "headers": ["Letter", "Component", "Default Use"],
+          "rows": [
+            ["B", "Bandwidth", "Used"],
+            ["D", "Delay", "Used"],
+            ["R", "Reliability", "Off by default"],
+            ["L", "Load", "Off by default"],
+            ["M", "MTU", "Not part of default calculation"]
+          ]
+        }
+      ],
+      "examples": [
+        "RIP prefers a 2-hop path over a 4-hop path even if the 4-hop path has faster links.",
+        "OSPF is preferred in large networks because it supports areas and faster convergence.",
+        "EIGRP considers slowest bandwidth and cumulative delay by default."
+      ],
+      "commands": [
+        { "command": "router rip\n version 2\n no auto-summary\n network 192.168.1.0", "description": "Enables RIP v2 and advertises a connected network." },
+        { "command": "router eigrp 100\n network 192.168.1.0 0.0.0.255\n no auto-summary", "description": "Enables EIGRP process 100 and advertises a network." },
+        { "command": "router ospf 1\n network 10.0.0.0 0.0.0.3 area 0", "description": "Enables OSPF process 1 and advertises a /30 subnet into Area 0." },
+        { "command": "show ip ospf neighbor", "description": "Verifies OSPF neighbor adjacencies." },
+        { "command": "show ip protocols", "description": "Displays active routing protocol settings." }
+      ],
+      "examTips": [
+        "RIP uses UDP port 520.",
+        "RIP uses hop count; 16 means unreachable.",
+        "EIGRP default metric focuses on bandwidth and delay.",
+        "OSPF is link-state and uses Dijkstra algorithm.",
+        "OSPF uses LSAs to share topology information."
+      ],
+      "commonMistakes": [
+        "Do not say RIP maximum hop count is 16. The maximum valid hop count is 15; 16 is unreachable.",
+        "Do not confuse EIGRP AS number with BGP ASN concept in the internet context.",
+        "Do not forget OSPF Area 0 is the backbone."
+      ],
+      "rememberPoints": [
+        "RIP = Really simple, hop count, UDP 520.",
+        "EIGRP metric memory: Big Dogs Really Like Me.",
+        "OSPF = Link-state + LSAs + Dijkstra."
+      ],
+      "cheatSheet": [
+        "RIP uses UDP 520.",
+        "RIP metric = hop count.",
+        "RIP hop count 16 = unreachable.",
+        "EIGRP metric = bandwidth and delay by default.",
+        "OSPF uses Dijkstra SPF.",
+        "OSPF uses LSAs."
+      ],
+      "quizQuestions": [
+        {
+          "question": "What metric does RIP use?",
+          "options": ["Bandwidth", "Delay", "Hop count", "AS-PATH"],
+          "answer": "Hop count",
+          "explanation": "RIP selects paths based on hop count."
+        },
+        {
+          "question": "Which UDP port does RIP use?",
+          "options": ["53", "179", "520", "5246"],
+          "answer": "520",
+          "explanation": "RIP uses UDP port 520."
+        },
+        {
+          "question": "Which algorithm does OSPF use?",
+          "options": ["Bellman-Ford only", "Dijkstra SPF", "CSMA/CA", "AES"],
+          "answer": "Dijkstra SPF",
+          "explanation": "OSPF runs the Dijkstra Shortest Path First algorithm."
+        },
+        {
+          "question": "Which EIGRP metric components are used by default?",
+          "options": ["Bandwidth and delay", "Load and MTU", "Reliability and hop count", "AS-PATH and MED"],
+          "answer": "Bandwidth and delay",
+          "explanation": "EIGRP uses bandwidth and delay by default."
+        }
+      ],
+      "flashcards": [
+        { "front": "RIP uses which port?", "back": "UDP port 520." },
+        { "front": "RIP metric?", "back": "Hop count." },
+        { "front": "OSPF algorithm?", "back": "Dijkstra Shortest Path First." },
+        { "front": "EIGRP metric memory aid?", "back": "Big Dogs Really Like Me: Bandwidth, Delay, Reliability, Load, MTU." }
+      ],
+      "keyPorts": ["RIP: UDP 520"],
+      "keyProtocols": ["RIP v2", "EIGRP", "OSPF", "LSA"]
+    },
+    {
+      "lectureId": "lecture4",
+      "title": "Lecture 4 — BGP",
+      "introduction": "BGP is the routing protocol of the internet. It exchanges routing information between autonomous systems and chooses paths using attributes and policy.",
+      "objectives": [
+        "Define BGP as an Exterior Gateway Protocol.",
+        "Explain path-vector behavior and AS-PATH.",
+        "Compare eBGP and iBGP.",
+        "Explain peering, transit, ASN, and TCP port 179.",
+        "Identify basic BGP route-selection ideas."
+      ],
+      "summary": "BGP is a path-vector EGP used between autonomous systems. Its most exam-important facts are AS-PATH, eBGP vs iBGP, peering vs transit, and TCP port 179.",
+      "topics": [
+        {
+          "name": "BGP Definition",
+          "explanation": "Border Gateway Protocol exchanges routing information between different autonomous systems. It is an Exterior Gateway Protocol and is widely used in the internet backbone.",
+          "points": [
+            "BGP is described in RFC 4271.",
+            "It is policy-based, not just metric-based.",
+            "It supports CIDR and route aggregation."
+          ]
+        },
+        {
+          "name": "Path Vector Protocol",
+          "explanation": "BGP advertises routes together with path attributes. The AS-PATH attribute lists the autonomous systems that a route has passed through.",
+          "points": [
+            "AS-PATH helps prevent loops.",
+            "Shorter AS-PATH is commonly preferred after higher-priority attributes.",
+            "BGP sends incremental updates after the initial route exchange."
+          ]
+        },
+        {
+          "name": "Autonomous Systems and ASN",
+          "explanation": "An Autonomous System is a group of networks and routers under one administrative control and common routing policy. Each AS is identified by an ASN.",
+          "points": [
+            "Public ASNs are used on the internet.",
+            "Private ASNs are used internally or in private BGP scenarios.",
+            "Regional Internet Registries allocate ASNs."
+          ]
+        },
+        {
+          "name": "eBGP vs iBGP",
+          "explanation": "eBGP runs between routers in different ASes. iBGP runs between BGP routers inside the same AS to carry external routing information internally.",
+          "points": [
+            "eBGP = external BGP between ASes.",
+            "iBGP = internal BGP within one AS.",
+            "BGP sessions are commonly formed between border routers."
+          ]
+        },
+        {
+          "name": "Peering vs Transit",
+          "explanation": "Peering means two networks exchange traffic and routes. Transit means one network carries another network's traffic to reach other destinations, often for a fee.",
+          "points": [
+            "Peering is exchange.",
+            "Transit is paid carrying of traffic.",
+            "Default-free zone routers have explicit internet routes and do not need default routes."
+          ]
+        },
+        {
+          "name": "BGP Route Selection",
+          "explanation": "BGP route selection uses attributes such as weight, local preference, AS-PATH length, origin, MED, and next hop. In exams, focus especially on AS-PATH and local preference.",
+          "points": [
+            "Local Preference indicates preference inside an AS.",
+            "MED can influence inbound path choice from a neighboring AS.",
+            "AS-PATH lists ASes a route passed through."
+          ]
+        }
+      ],
+      "definitions": [
+        { "term": "BGP", "definition": "Border Gateway Protocol, an exterior path-vector routing protocol." },
+        { "term": "AS", "definition": "Autonomous System; networks under one administrative policy." },
+        { "term": "ASN", "definition": "Autonomous System Number used to identify an AS." },
+        { "term": "AS-PATH", "definition": "A BGP attribute listing AS numbers a route has traversed." },
+        { "term": "Peering", "definition": "Exchange of routes and traffic between networks." },
+        { "term": "Transit", "definition": "Carrying traffic across a network, usually for payment." }
+      ],
+      "diagrams": [
+        {
+          "type": "cloud",
+          "title": "BGP AS Cloud Diagram",
+          "items": ["AS 65001", "AS 65002", "AS 65003", "AS 65004"]
+        },
+        {
+          "type": "flow",
+          "title": "BGP Route Advertisement",
+          "items": ["Prefix", "Next Hop", "AS-PATH", "Policy", "Best Path"]
+        }
+      ],
+      "tables": [
+        {
+          "title": "BGP Exam Comparison",
+          "headers": ["Concept", "Meaning", "Exam Note"],
+          "rows": [
+            ["BGP", "Exterior Gateway Protocol", "Used between ASes"],
+            ["Type", "Path vector", "Routes include path attributes"],
+            ["Port", "TCP 179", "Very common question"],
+            ["AS-PATH", "List of ASes in route path", "Used for loop prevention and path selection"],
+            ["eBGP", "Between ASes", "External relationship"],
+            ["iBGP", "Inside same AS", "Internal BGP relationship"]
+          ]
+        },
+        {
+          "title": "Peering vs Transit",
+          "headers": ["Feature", "Peering", "Transit"],
+          "rows": [
+            ["Purpose", "Exchange traffic directly", "Reach networks through provider"],
+            ["Typical cost", "Often settlement-free or mutual", "Usually paid"],
+            ["Example", "Two ISPs exchange customer traffic", "Small ISP buys internet reachability"],
+            ["Memory", "Peer = exchange", "Transit = carry traffic"]
+          ]
+        }
+      ],
+      "examples": [
+        "If AS 65001 receives a prefix with AS-PATH 65002 65003, the route has passed through AS 65002 and AS 65003.",
+        "A company connected to two ISPs may use BGP to influence inbound and outbound internet paths.",
+        "A BGP neighbor session uses TCP, so reliable transport is provided before route exchange."
+      ],
+      "commands": [
+        { "command": "router bgp 65001\n neighbor 203.0.113.2 remote-as 65002\n network 10.10.0.0 mask 255.255.0.0", "description": "Basic BGP example: enables BGP, defines a neighbor, and advertises a local prefix." },
+        { "command": "show ip bgp", "description": "Displays the BGP table." },
+        { "command": "show ip bgp summary", "description": "Displays BGP neighbor session summary." },
+        { "command": "aggregate-address 10.10.0.0 255.255.0.0 summary-only", "description": "Summarizes more specific BGP prefixes into one advertisement." }
+      ],
+      "examTips": [
+        "BGP uses TCP port 179.",
+        "BGP is a path-vector protocol.",
+        "AS-PATH lists the ASes a route has passed through.",
+        "iBGP is within an AS; eBGP is between ASes.",
+        "BGP is an Exterior Gateway Protocol."
+      ],
+      "commonMistakes": [
+        "Do not confuse BGP with OSPF; OSPF is an IGP, BGP is an EGP.",
+        "Do not say BGP uses UDP 179; BGP uses TCP 179.",
+        "Do not define AS-PATH as a next-hop address. It is a list of AS numbers."
+      ],
+      "rememberPoints": [
+        "BGP = Border = Between big networks.",
+        "BGP uses TCP 179.",
+        "AS-PATH is BGP's path memory."
+      ],
+      "cheatSheet": [
+        "BGP = Exterior Gateway Protocol.",
+        "BGP type = Path Vector.",
+        "BGP uses TCP 179.",
+        "AS-PATH lists ASes a route passed through.",
+        "eBGP = between ASes; iBGP = inside one AS."
+      ],
+      "quizQuestions": [
+        {
+          "question": "Which TCP port does BGP use?",
+          "options": ["53", "179", "520", "5247"],
+          "answer": "179",
+          "explanation": "BGP uses TCP port 179."
+        },
+        {
+          "question": "What type of routing protocol is BGP?",
+          "options": ["Link-state", "Distance-vector", "Path-vector", "Hybrid only"],
+          "answer": "Path-vector",
+          "explanation": "BGP advertises routes with path attributes such as AS-PATH."
+        },
+        {
+          "question": "What does AS-PATH list?",
+          "options": ["MAC addresses", "ASes a route passed through", "DNS servers", "TCP ports"],
+          "answer": "ASes a route passed through",
+          "explanation": "AS-PATH records the autonomous systems in the route path."
+        },
+        {
+          "question": "What is the main difference between iBGP and eBGP?",
+          "options": ["iBGP is within an AS, eBGP is between ASes", "eBGP uses UDP", "iBGP is wireless", "There is no difference"],
+          "answer": "iBGP is within an AS, eBGP is between ASes",
+          "explanation": "iBGP operates inside one AS; eBGP operates between different ASes."
+        }
+      ],
+      "flashcards": [
+        { "front": "BGP port?", "back": "TCP 179." },
+        { "front": "BGP protocol type?", "back": "Path-vector." },
+        { "front": "AS-PATH meaning?", "back": "List of autonomous systems a route has traversed." },
+        { "front": "Peering vs transit?", "back": "Peering exchanges traffic; transit carries traffic to other networks, often for a fee." }
+      ],
+      "keyPorts": ["BGP: TCP 179"],
+      "keyProtocols": ["BGP", "eBGP", "iBGP", "CIDR"]
+    },
+    {
+      "lectureId": "lecture5",
+      "title": "Lecture 5/6 — Network Design and QoS",
+      "introduction": "This lecture combines scalable campus design with QoS. It explains how networks are structured for reliability and how traffic is prioritized during congestion.",
+      "objectives": [
+        "Explain access, distribution, and core layers.",
+        "Describe redundancy, STP, EtherChannel, switch hardware, and router roles.",
+        "Explain QoS problems: delay, jitter, packet loss, and congestion.",
+        "Compare FIFO, WFQ, CBWFQ, LLQ, IntServ, and DiffServ.",
+        "Memorize DSCP EF 46 for voice."
+      ],
+      "summary": "Hierarchical design makes networks scalable and resilient. QoS becomes important during congestion and protects voice/video from delay, jitter, and packet loss. Memorize DSCP EF = 46.",
+      "topics": [
+        {
+          "name": "Hierarchical Network Model",
+          "explanation": "Cisco campus design commonly uses access, distribution, and core layers. Each layer has a clear role, making the network easier to scale, troubleshoot, and secure.",
+          "points": [
+            "Access layer connects end users.",
+            "Distribution layer aggregates access switches and applies routing, QoS, and security.",
+            "Core layer provides high-speed backbone connectivity."
+          ]
+        },
+        {
+          "name": "Redundancy and STP",
+          "explanation": "Redundancy prevents single points of failure by adding alternate paths and duplicate devices. However, redundant Layer 2 paths can create loops, so STP is used to block loops logically.",
+          "points": [
+            "STP prevents logical Layer 2 loops.",
+            "Redundancy improves availability.",
+            "Failure domains should be limited by good design."
+          ]
+        },
+        {
+          "name": "EtherChannel",
+          "explanation": "EtherChannel combines multiple physical links into one logical port-channel. It increases bandwidth and provides link redundancy while appearing as one logical link to STP.",
+          "points": [
+            "Configuration should be consistent across bundled ports.",
+            "Can load-balance traffic between links.",
+            "Improves bandwidth without changing to a single faster link."
+          ]
+        },
+        {
+          "name": "QoS Basics",
+          "explanation": "Quality of Service is a set of techniques used to classify, mark, queue, prioritize, shape, or police traffic. QoS matters when a link is congested.",
+          "points": [
+            "Delay is time taken to travel from source to destination.",
+            "Jitter is variation in delay.",
+            "Packet loss occurs when packets are dropped.",
+            "Voice and video are sensitive to delay and jitter."
+          ]
+        },
+        {
+          "name": "QoS Queuing",
+          "explanation": "Queuing decides which packets leave first during congestion. Different queuing algorithms provide different fairness and priority behavior.",
+          "points": [
+            "FIFO sends packets in arrival order.",
+            "WFQ gives fair bandwidth distribution.",
+            "CBWFQ allows class-based bandwidth allocation.",
+            "LLQ adds strict priority for delay-sensitive traffic like voice."
+          ]
+        },
+        {
+          "name": "QoS Models",
+          "explanation": "Best-effort provides no guarantee. IntServ reserves resources per flow but does not scale well. DiffServ classifies and marks traffic into classes and is scalable.",
+          "points": [
+            "IntServ provides stronger guarantee but is resource-intensive.",
+            "DiffServ is scalable and uses DSCP marking.",
+            "Voice traffic is commonly marked DSCP EF 46."
+          ]
+        }
+      ],
+      "definitions": [
+        { "term": "Access Layer", "definition": "The layer that provides network access to end devices." },
+        { "term": "Distribution Layer", "definition": "The layer that aggregates access networks and applies policy, QoS, security, and routing." },
+        { "term": "Core Layer", "definition": "The high-speed backbone layer." },
+        { "term": "STP", "definition": "Spanning Tree Protocol prevents Layer 2 loops." },
+        { "term": "EtherChannel", "definition": "A logical link formed by bundling multiple physical switch links." },
+        { "term": "Jitter", "definition": "Variation in packet delay." },
+        { "term": "DSCP", "definition": "Differentiated Services Code Point used to classify traffic in DiffServ." }
+      ],
+      "diagrams": [
+        {
+          "type": "stack",
+          "title": "Hierarchical Campus Design",
+          "layers": [
+            { "name": "Core", "note": "Fast, resilient backbone" },
+            { "name": "Distribution", "note": "Policy, routing, QoS, aggregation" },
+            { "name": "Access", "note": "End-user connectivity" }
+          ]
+        },
+        {
+          "type": "qos",
+          "title": "QoS Queue Diagram",
+          "queues": [
+            { "name": "Voice LLQ", "packets": 2 },
+            { "name": "Video", "packets": 3 },
+            { "name": "Business Data", "packets": 4 },
+            { "name": "Best Effort", "packets": 5 }
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "title": "Hierarchical Layers",
+          "headers": ["Layer", "Main Role", "Exam Phrase"],
+          "rows": [
+            ["Access", "Connects users and end devices", "Where users enter the network"],
+            ["Distribution", "Aggregates access, limits broadcast domains, applies policies", "Routing, QoS, security"],
+            ["Core", "High-speed backbone", "Fast and reliable transport"]
+          ]
+        },
+        {
+          "title": "QoS Queuing Algorithms",
+          "headers": ["Algorithm", "Meaning", "Best For"],
+          "rows": [
+            ["FIFO", "First In, First Out", "Simple equal treatment"],
+            ["WFQ", "Weighted Fair Queuing", "Fair sharing"],
+            ["CBWFQ", "Class-Based WFQ", "Bandwidth per class"],
+            ["LLQ", "Low Latency Queuing", "Voice priority"]
+          ]
+        },
+        {
+          "title": "QoS Models",
+          "headers": ["Model", "Guarantee", "Scalability"],
+          "rows": [
+            ["Best-effort", "No guarantee", "Very scalable"],
+            ["IntServ", "High guarantee with reservation", "Poor scalability"],
+            ["DiffServ", "Class-based behavior using DSCP", "High scalability"]
+          ]
+        }
+      ],
+      "examples": [
+        "A voice packet should not wait behind a large file download during congestion, so LLQ can prioritize voice.",
+        "If a switch has redundant links without STP, frames may loop endlessly.",
+        "EtherChannel can combine four 1 Gbps links into one logical bundle."
+      ],
+      "commands": [
+        { "command": "show spanning-tree", "description": "Displays STP state and root bridge information." },
+        { "command": "show etherchannel summary", "description": "Displays EtherChannel bundle status." },
+        { "command": "show policy-map interface", "description": "Displays applied QoS policy statistics on an interface." }
+      ],
+      "examTips": [
+        "STP prevents logical Layer 2 loops in redundant networks.",
+        "Distribution layer aggregates access networks and limits broadcast domains.",
+        "FIFO treats all packets equally and forwards in arrival order.",
+        "IntServ reserves resources per flow and does not scale well.",
+        "DiffServ is scalable and uses DSCP.",
+        "Cisco recommended DSCP for voice is EF 46."
+      ],
+      "commonMistakes": [
+        "Do not say QoS creates bandwidth; QoS manages congestion and priority.",
+        "Do not forget QoS is most useful when there is congestion.",
+        "Do not confuse packet loss with jitter. Jitter is variation in delay."
+      ],
+      "rememberPoints": [
+        "Access = users, Distribution = policy, Core = speed.",
+        "STP stops Layer 2 loops.",
+        "EF 46 = voice priority marking.",
+        "Delay, jitter, packet loss are the QoS pain points."
+      ],
+      "cheatSheet": [
+        "DSCP EF = 46 for voice.",
+        "FIFO forwards in arrival order.",
+        "IntServ reserves resources but is not scalable.",
+        "DiffServ uses DSCP and is scalable.",
+        "STP prevents Layer 2 loops.",
+        "Distribution layer aggregates and limits broadcast domains."
+      ],
+      "quizQuestions": [
+        {
+          "question": "What is the recommended DSCP value for voice traffic?",
+          "options": ["0", "10", "46", "520"],
+          "answer": "46",
+          "explanation": "Voice traffic is commonly marked Expedited Forwarding, DSCP 46."
+        },
+        {
+          "question": "Which protocol prevents Layer 2 loops?",
+          "options": ["BGP", "STP", "RIP", "CAPWAP"],
+          "answer": "STP",
+          "explanation": "Spanning Tree Protocol prevents logical Layer 2 loops."
+        },
+        {
+          "question": "Which QoS model reserves resources per flow but is not scalable?",
+          "options": ["Best-effort", "DiffServ", "IntServ", "FIFO"],
+          "answer": "IntServ",
+          "explanation": "IntServ provides per-flow reservation, which is resource-intensive."
+        },
+        {
+          "question": "What is jitter?",
+          "options": ["Packet encryption", "Variation in delay", "Route summarization", "MAC learning"],
+          "answer": "Variation in delay",
+          "explanation": "Jitter is the variation in packet delay."
+        }
+      ],
+      "flashcards": [
+        { "front": "DSCP EF value?", "back": "46." },
+        { "front": "What does STP prevent?", "back": "Logical Layer 2 loops." },
+        { "front": "What is jitter?", "back": "Variation in delay." },
+        { "front": "Access / Distribution / Core?", "back": "Users / Policy aggregation / High-speed backbone." }
+      ],
+      "keyPorts": [],
+      "keyProtocols": ["STP", "EtherChannel", "QoS", "DiffServ", "IntServ", "DSCP"]
+    },
+    {
+      "lectureId": "lecture7",
+      "title": "Lecture 7 — Wi-Fi / WLAN",
+      "introduction": "WLANs provide network connectivity using radio frequencies instead of cables. This lecture is highly exam-focused because many question-bank items come from WLAN concepts and security.",
+      "objectives": [
+        "Explain WLAN components: wireless NIC, AP, WLC, antennas, BSS, ESS.",
+        "Compare 2.4 GHz and 5 GHz.",
+        "Explain passive and active discovery.",
+        "Explain CSMA/CA and why WLANs avoid collision detection.",
+        "Explain CAPWAP, DTLS, FlexConnect, WLAN threats, WPA, WPA2, WPA3, RADIUS, and 802.1X."
+      ],
+      "summary": "For WLAN, memorize IEEE 802.11, MIMO, BSS/ESS, passive vs active discovery, CSMA/CA steps, CAPWAP UDP 5246/5247, WPA2 AES, WPA3 PMF, and 802.1X/RADIUS enterprise authentication.",
+      "topics": [
+        {
+          "name": "WLAN Concepts",
+          "explanation": "A WLAN is a wireless local area network based on IEEE 802.11. It allows mobility in homes, offices, and campuses.",
+          "points": [
+            "Wireless NICs send and receive radio signals.",
+            "Access Points connect wireless clients to the wired network.",
+            "A wireless router may act as AP, switch, and router."
+          ]
+        },
+        {
+          "name": "2.4 GHz vs 5 GHz",
+          "explanation": "WLANs commonly use 2.4 GHz and 5 GHz bands. 2.4 GHz usually has better range and wall penetration but more interference. 5 GHz often has higher throughput and more channels but shorter range.",
+          "points": [
+            "2.4 GHz: longer range, more interference.",
+            "5 GHz: faster, less interference, shorter range.",
+            "802.11n can use 2.4 and 5 GHz."
+          ]
+        },
+        {
+          "name": "AP, WLC, CAPWAP",
+          "explanation": "Controller-based APs are managed by a Wireless LAN Controller. CAPWAP creates a tunnel between AP and WLC for control and data.",
+          "points": [
+            "CAPWAP control uses UDP 5246.",
+            "CAPWAP data uses UDP 5247.",
+            "DTLS encrypts the CAPWAP control channel by default.",
+            "FlexConnect allows APs to continue operating when WLC connectivity is lost."
+          ]
+        },
+        {
+          "name": "BSS and ESS",
+          "explanation": "A Basic Service Set is one AP and its associated clients. An Extended Service Set uses multiple APs with the same SSID to extend coverage.",
+          "points": [
+            "BSS = one AP cell.",
+            "ESS = multiple BSSs connected together.",
+            "In ESS, clients can roam between APs."
+          ]
+        },
+        {
+          "name": "Discovery Modes",
+          "explanation": "Wireless clients discover WLANs using passive or active scanning.",
+          "points": [
+            "Passive discovery: AP sends beacon frames.",
+            "Active discovery: client sends probe request and AP replies with probe response.",
+            "Beacon frames advertise SSID and WLAN capabilities."
+          ]
+        },
+        {
+          "name": "CSMA/CA",
+          "explanation": "Wi-Fi uses Carrier Sense Multiple Access with Collision Avoidance because wireless devices cannot reliably detect collisions like wired Ethernet.",
+          "points": [
+            "Listen before transmitting.",
+            "Wait random backoff if medium is busy.",
+            "Optional RTS/CTS can reserve the medium.",
+            "Receiver sends ACK after successful frame reception."
+          ]
+        },
+        {
+          "name": "WLAN Security",
+          "explanation": "WLANs are vulnerable to rogue APs, evil twin attacks, weak encryption, eavesdropping, and man-in-the-middle attacks. Modern security uses WPA2/WPA3, AES, 802.1X, and RADIUS.",
+          "points": [
+            "WEP is weak and not recommended.",
+            "WPA used TKIP but is now legacy.",
+            "WPA2 uses AES and is strong.",
+            "WPA3 uses Protected Management Frames and better protection against brute-force attacks.",
+            "Enterprise WLANs use 802.1X with RADIUS for centralized authentication."
+          ]
+        }
+      ],
+      "definitions": [
+        { "term": "WLAN", "definition": "Wireless LAN based on IEEE 802.11." },
+        { "term": "AP", "definition": "Access Point that connects wireless clients to the network." },
+        { "term": "WLC", "definition": "Wireless LAN Controller that centrally manages lightweight APs." },
+        { "term": "MIMO", "definition": "Multiple Input Multiple Output; uses multiple antennas to increase bandwidth and reliability." },
+        { "term": "BSS", "definition": "Basic Service Set; one AP and associated clients." },
+        { "term": "ESS", "definition": "Extended Service Set; multiple BSSs using the same SSID." },
+        { "term": "CAPWAP", "definition": "Control and Provisioning of Wireless Access Points; AP-to-WLC protocol." },
+        { "term": "802.1X", "definition": "Port-based network access control used for enterprise authentication." }
+      ],
+      "diagrams": [
+        {
+          "type": "cloud",
+          "title": "WLAN BSS / ESS Diagram",
+          "items": ["BSS 1: AP + Clients", "Distribution System", "BSS 2: AP + Clients", "ESS Same SSID"]
+        },
+        {
+          "type": "flow",
+          "title": "CAPWAP AP-to-WLC Tunnel",
+          "items": ["Lightweight AP", "CAPWAP Control UDP 5246", "WLC", "CAPWAP Data UDP 5247"]
+        },
+        {
+          "type": "flow",
+          "title": "CSMA/CA Process",
+          "items": ["Listen", "Random Backoff", "RTS/CTS optional", "Transmit", "ACK"]
+        }
+      ],
+      "tables": [
+        {
+          "title": "2.4 GHz vs 5 GHz",
+          "headers": ["Feature", "2.4 GHz", "5 GHz"],
+          "rows": [
+            ["Range", "Longer", "Shorter"],
+            ["Interference", "Higher", "Lower"],
+            ["Speed", "Lower generally", "Higher generally"],
+            ["Channels", "Fewer non-overlapping", "More channels"],
+            ["Best for", "Coverage", "Performance"]
+          ]
+        },
+        {
+          "title": "WLAN Security Comparison",
+          "headers": ["Security", "Encryption / Feature", "Exam Note"],
+          "rows": [
+            ["WEP", "Weak RC4-based legacy", "Not recommended"],
+            ["WPA", "TKIP", "Improvement over WEP but legacy"],
+            ["WPA2", "AES", "Strong and common exam answer"],
+            ["WPA3", "SAE and PMF", "Protects management frames and resists brute force"],
+            ["Enterprise", "802.1X + RADIUS", "Centralized authentication"]
+          ]
+        },
+        {
+          "title": "CAPWAP Ports",
+          "headers": ["CAPWAP Channel", "UDP Port", "Purpose"],
+          "rows": [
+            ["Control", "5246", "AP management and control"],
+            ["Data", "5247", "Client data tunneling"]
+          ]
+        }
+      ],
+      "examples": [
+        "A campus uses multiple APs with the same SSID to create an ESS so students can roam.",
+        "A rogue AP with the same SSID as a legitimate AP can create an evil twin attack.",
+        "An enterprise WLAN uses 802.1X and RADIUS so users authenticate centrally with usernames and passwords."
+      ],
+      "commands": [
+        { "command": "show capwap client config", "description": "Displays CAPWAP client configuration on supported Cisco APs." },
+        { "command": "show wireless client summary", "description": "Displays wireless client summary on Cisco wireless platforms." },
+        { "command": "show wlan summary", "description": "Displays WLAN profiles on Cisco wireless platforms." }
+      ],
+      "examTips": [
+        "IEEE standard for WLAN is 802.11.",
+        "MIMO stands for Multiple Input Multiple Output.",
+        "Passive discovery uses beacon frames from APs.",
+        "Active discovery uses probe requests from clients.",
+        "CAPWAP uses UDP 5246 for control and UDP 5247 for data.",
+        "WPA2 uses AES.",
+        "WPA3 uses Protected Management Frames.",
+        "802.1X with RADIUS provides centralized enterprise WLAN authentication."
+      ],
+      "commonMistakes": [
+        "Do not say WLAN uses CSMA/CD like Ethernet. WLAN uses CSMA/CA.",
+        "Do not say directional antenna provides 360-degree coverage. Omnidirectional does.",
+        "Do not say WEP is recommended. It is weak and obsolete.",
+        "Do not confuse CAPWAP control and data ports."
+      ],
+      "rememberPoints": [
+        "Wi-Fi avoids collisions; Ethernet detects collisions.",
+        "CAPWAP: 5246 control, 5247 data.",
+        "WPA2 = AES; WPA3 = PMF.",
+        "MIMO = Multiple antennas."
+      ],
+      "cheatSheet": [
+        "WLAN standard = IEEE 802.11.",
+        "MIMO = Multiple Input Multiple Output.",
+        "CAPWAP UDP ports = 5246 control, 5247 data.",
+        "CSMA/CA is used in WLAN, not CSMA/CD.",
+        "WPA2 uses AES.",
+        "WPA3 uses PMF.",
+        "802.1X/RADIUS = centralized enterprise authentication."
+      ],
+      "quizQuestions": [
+        {
+          "question": "Which standard is used for WLAN?",
+          "options": ["802.3", "802.11", "802.15 only", "802.16 only"],
+          "answer": "802.11",
+          "explanation": "Wi-Fi WLANs are based on IEEE 802.11."
+        },
+        {
+          "question": "Which ports does CAPWAP use?",
+          "options": ["TCP 179 and UDP 520", "UDP 5246 and 5247", "TCP 80 and 443", "UDP 53 and 67"],
+          "answer": "UDP 5246 and 5247",
+          "explanation": "CAPWAP control uses UDP 5246 and data uses UDP 5247."
+        },
+        {
+          "question": "Which encryption is associated with WPA2?",
+          "options": ["WEP", "AES", "DES", "Plaintext"],
+          "answer": "AES",
+          "explanation": "WPA2 uses AES encryption."
+        },
+        {
+          "question": "What does MIMO stand for?",
+          "options": ["Multiple Input Multiple Output", "Managed Internet Mode Operation", "Multi IP Management Option", "Mobile Internal MAC Output"],
+          "answer": "Multiple Input Multiple Output",
+          "explanation": "MIMO uses multiple antennas to improve wireless performance."
+        },
+        {
+          "question": "Which discovery mode uses AP beacon frames?",
+          "options": ["Active", "Passive", "Rogue", "Transit"],
+          "answer": "Passive",
+          "explanation": "In passive discovery, APs send beacon frames."
+        }
+      ],
+      "flashcards": [
+        { "front": "CAPWAP ports?", "back": "UDP 5246 control and UDP 5247 data." },
+        { "front": "WPA2 encryption?", "back": "AES." },
+        { "front": "WPA3 key security feature?", "back": "Protected Management Frames and stronger authentication." },
+        { "front": "MIMO stands for?", "back": "Multiple Input Multiple Output." },
+        { "front": "Passive discovery?", "back": "AP sends beacon frames." }
+      ],
+      "keyPorts": ["CAPWAP Control: UDP 5246", "CAPWAP Data: UDP 5247", "RADIUS Authentication: UDP 1812", "RADIUS Accounting: UDP 1813"],
+      "keyProtocols": ["IEEE 802.11", "CSMA/CA", "CAPWAP", "DTLS", "WPA", "WPA2", "WPA3", "RADIUS", "802.1X"]
+    },
+    {
+      "lectureId": "lecture9",
+      "title": "Lecture 8  — Network Virtualization and SDN",
+      "introduction": "This lecture explains cloud computing, virtualization, hypervisors, virtual machines, and Software-Defined Networking.",
+      "objectives": [
+        "Explain cloud computing and service models.",
+        "Compare public, private, hybrid, and community cloud.",
+        "Explain data center vs cloud computing.",
+        "Define virtualization, virtual machines, and hypervisors.",
+        "Compare Type 1 and Type 2 hypervisors.",
+        "Explain SDN planes, APIs, APIC-EM, and Path Trace Tool."
+      ],
+      "summary": "Virtualization separates operating systems from hardware and is the foundation of cloud computing. SDN separates control logic from forwarding devices. Memorize Type 1 vs Type 2 hypervisors, SDN planes, northbound vs southbound APIs, and APIC-EM Path Trace.",
+      "topics": [
+        {
+          "name": "Cloud Computing",
+          "explanation": "Cloud computing provides on-demand access to shared computing resources such as servers, storage, networks, and applications. It reduces the need for onsite equipment and enables rapid provisioning.",
+          "points": [
+            "Access data anywhere and anytime.",
+            "Subscribe only to needed services.",
+            "Reduce infrastructure, energy, and maintenance cost.",
+            "Scale quickly when demand grows."
+          ]
+        },
+        {
+          "name": "Cloud Service Models",
+          "explanation": "Cloud services are commonly grouped as SaaS, PaaS, IaaS, and ITaaS.",
+          "points": [
+            "SaaS: provider delivers complete software application.",
+            "PaaS: provider delivers development platform and tools.",
+            "IaaS: provider delivers virtualized infrastructure resources.",
+            "ITaaS: provider delivers IT support and services."
+          ]
+        },
+        {
+          "name": "Cloud Deployment Models",
+          "explanation": "Cloud deployments differ by ownership, access, and purpose.",
+          "points": [
+            "Public cloud is available to the general population.",
+            "Private cloud is for one organization.",
+            "Hybrid cloud combines two or more cloud models.",
+            "Community cloud is shared by a specific community with similar needs."
+          ]
+        },
+        {
+          "name": "Virtualization",
+          "explanation": "Virtualization separates the operating system from physical hardware. It allows multiple virtual machines to run on one physical server.",
+          "points": [
+            "Virtualization is the foundation of cloud computing.",
+            "It improves resource use and reduces server sprawl.",
+            "It can improve disaster recovery and provisioning speed."
+          ]
+        },
+        {
+          "name": "Hypervisor",
+          "explanation": "A hypervisor is software, firmware, or hardware that creates and runs virtual machines by abstracting physical hardware resources.",
+          "points": [
+            "Type 1 hypervisor runs directly on hardware.",
+            "Type 2 hypervisor runs on top of a host operating system.",
+            "Type 1 is common in enterprise data centers."
+          ]
+        },
+        {
+          "name": "SDN",
+          "explanation": "Software-Defined Networking separates the control plane from the data plane and centralizes network intelligence in a controller.",
+          "points": [
+            "Control plane decides where traffic should go.",
+            "Data plane forwards traffic.",
+            "Management plane is used by administrators to configure and monitor devices.",
+            "OpenFlow is a southbound protocol example."
+          ]
+        },
+        {
+          "name": "Northbound and Southbound APIs",
+          "explanation": "Northbound APIs allow applications to communicate with the SDN controller. Southbound APIs allow the controller to communicate with network devices.",
+          "points": [
+            "Northbound = controller to applications.",
+            "Southbound = controller to devices.",
+            "APIC-EM is Cisco controller-based SDN."
+          ]
+        },
+        {
+          "name": "APIC-EM Path Trace Tool",
+          "explanation": "The APIC-EM Path Trace Tool visualizes traffic paths across the network and can help identify ACL issues such as conflicting, duplicate, or shadowed entries.",
+          "points": [
+            "Shows path from source to destination.",
+            "Helps troubleshoot policy and ACL problems.",
+            "Useful for network visibility and validation."
+          ]
+        }
+      ],
+      "definitions": [
+        { "term": "Cloud Computing", "definition": "On-demand access to shared configurable computing resources." },
+        { "term": "SaaS", "definition": "Software as a Service; complete applications delivered over the internet." },
+        { "term": "PaaS", "definition": "Platform as a Service; development platform and tools." },
+        { "term": "IaaS", "definition": "Infrastructure as a Service; virtualized compute, storage, and network resources." },
+        { "term": "Hypervisor", "definition": "A program, firmware, or hardware layer that creates and runs virtual machines." },
+        { "term": "Virtual Machine", "definition": "A software-based computer running on virtualized hardware." },
+        { "term": "Control Plane", "definition": "Network logic that decides how traffic should be forwarded." },
+        { "term": "Data Plane", "definition": "The forwarding function that moves packets." },
+        { "term": "Management Plane", "definition": "The plane used for device configuration, monitoring, and administration." }
+      ],
+      "diagrams": [
+        {
+          "type": "stack",
+          "title": "Cloud Service Responsibility Stack",
+          "layers": [
+            { "name": "SaaS", "note": "User consumes application" },
+            { "name": "PaaS", "note": "User builds applications on provider platform" },
+            { "name": "IaaS", "note": "User manages OS and apps on provider infrastructure" },
+            { "name": "ITaaS", "note": "Provider extends IT support and operations" }
+          ]
+        },
+        {
+          "type": "stack",
+          "title": "Hypervisor Concept",
+          "layers": [
+            { "name": "Virtual Machines", "note": "Multiple OS instances" },
+            { "name": "Hypervisor", "note": "Abstracts hardware" },
+            { "name": "Physical Hardware", "note": "CPU, RAM, disk, NIC" }
+          ]
+        },
+        {
+          "type": "sdn",
+          "title": "SDN Controller Diagram",
+          "planes": ["Applications via Northbound APIs", "SDN Controller", "Southbound APIs / OpenFlow", "Switches and Routers Data Plane"]
+        }
+      ],
+      "tables": [
+        {
+          "title": "Cloud Service Models",
+          "headers": ["Model", "Provider Gives", "Student Memory"],
+          "rows": [
+            ["SaaS", "Ready-to-use software", "Use the app"],
+            ["PaaS", "Development platform and tools", "Build the app"],
+            ["IaaS", "Virtual servers, storage, network resources", "Rent infrastructure"],
+            ["ITaaS", "IT support as a service", "Outsource IT capability"]
+          ]
+        },
+        {
+          "title": "Cloud Deployment Models",
+          "headers": ["Model", "Meaning", "Example Use"],
+          "rows": [
+            ["Public", "Available to general customers", "Public web services"],
+            ["Private", "Dedicated to one organization", "Bank internal cloud"],
+            ["Hybrid", "Two or more clouds connected", "Private data + public scaling"],
+            ["Community", "Shared by a specific community", "Healthcare compliance community"]
+          ]
+        },
+        {
+          "title": "Type 1 vs Type 2 Hypervisors",
+          "headers": ["Feature", "Type 1", "Type 2"],
+          "rows": [
+            ["Runs on", "Directly on physical hardware", "On top of host OS"],
+            ["Also called", "Bare-metal", "Hosted"],
+            ["Common use", "Enterprise servers and data centers", "Desktops, labs, testing"],
+            ["Performance", "Higher", "Lower due to host OS layer"],
+            ["Example idea", "VMware ESXi style", "VirtualBox style"]
+          ]
+        },
+        {
+          "title": "SDN Planes",
+          "headers": ["Plane", "Function", "Exam Memory"],
+          "rows": [
+            ["Control Plane", "Makes forwarding decisions", "Brain"],
+            ["Data Plane", "Forwards packets", "Muscle"],
+            ["Management Plane", "Configuration and monitoring", "Admin desk"]
+          ]
+        },
+        {
+          "title": "Northbound vs Southbound APIs",
+          "headers": ["API Direction", "Connects", "Purpose"],
+          "rows": [
+            ["Northbound", "Applications to controller", "Apps request network services"],
+            ["Southbound", "Controller to network devices", "Controller programs forwarding behavior"]
+          ]
+        }
+      ],
+      "examples": [
+        "Google Docs is a SaaS-style example because the user consumes software through the web.",
+        "A company using virtual servers from a provider is using IaaS.",
+        "A Type 1 hypervisor runs directly on the server hardware, while a Type 2 hypervisor runs inside a normal operating system.",
+        "In SDN, an application can ask the controller for a path, and the controller can program switches using southbound APIs."
+      ],
+      "commands": [
+        { "command": "show version", "description": "Useful for checking device platform and software details before automation or virtualization planning." },
+        { "command": "show running-config", "description": "Displays current device configuration; relevant to management-plane work." }
+      ],
+      "examTips": [
+        "A hypervisor allows multiple operating systems to run on one physical machine.",
+        "Type 1 hypervisor runs directly on hardware; Type 2 runs on a host OS.",
+        "In SDN, the data plane forwards traffic without CPU control-plane involvement for every packet.",
+        "Northbound APIs connect applications to the controller.",
+        "Southbound APIs connect controller to network devices.",
+        "APIC-EM Path Trace can visualize traffic flows and check ACL issues.",
+        "The three main cloud service models are SaaS, PaaS, and IaaS."
+      ],
+      "commonMistakes": [
+        "Do not say cloud computing and virtualization are identical. Virtualization is a foundation of cloud computing.",
+        "Do not say hybrid cloud means two public clouds only. It can combine private and public cloud.",
+        "Do not confuse control plane and data plane.",
+        "Do not say IaaS provides development tools; that is PaaS."
+      ],
+      "rememberPoints": [
+        "SaaS = use software, PaaS = build software, IaaS = rent infrastructure.",
+        "Type 1 = bare metal; Type 2 = hosted.",
+        "SDN planes: management configures, control decides, data forwards.",
+        "Northbound goes up to apps; southbound goes down to devices."
+      ],
+      "cheatSheet": [
+        "Hypervisor creates and runs virtual machines.",
+        "Type 1 hypervisor = runs directly on hardware.",
+        "Type 2 hypervisor = runs on host OS.",
+        "SDN control plane decides; data plane forwards; management plane configures.",
+        "Northbound APIs = apps to controller.",
+        "Southbound APIs = controller to devices.",
+        "APIC-EM Path Trace visualizes traffic flow and checks ACL issues."
+      ],
+      "quizQuestions": [
+        {
+          "question": "What is a hypervisor?",
+          "options": ["A wireless antenna", "A program/firmware/hardware layer that creates VMs", "A BGP route attribute", "A QoS queue"],
+          "answer": "A program/firmware/hardware layer that creates VMs",
+          "explanation": "A hypervisor abstracts physical hardware so multiple virtual machines can run."
+        },
+        {
+          "question": "Which hypervisor type runs directly on hardware?",
+          "options": ["Type 1", "Type 2", "Hosted only", "Application layer"],
+          "answer": "Type 1",
+          "explanation": "Type 1 hypervisors are bare-metal."
+        },
+        {
+          "question": "In SDN, which plane forwards traffic?",
+          "options": ["Control plane", "Data plane", "Management plane", "Application plane"],
+          "answer": "Data plane",
+          "explanation": "The data plane forwards packets."
+        },
+        {
+          "question": "Northbound APIs connect the SDN controller to what?",
+          "options": ["Network devices", "Applications", "Fiber cables", "Wireless antennas"],
+          "answer": "Applications",
+          "explanation": "Northbound APIs allow applications to communicate with the controller."
+        },
+        {
+          "question": "What are the three main cloud service models?",
+          "options": ["LAN, WAN, MAN", "SaaS, PaaS, IaaS", "RIP, EIGRP, OSPF", "WPA, WPA2, WPA3"],
+          "answer": "SaaS, PaaS, IaaS",
+          "explanation": "NIST defines SaaS, PaaS, and IaaS as the three main service models."
+        }
+      ],
+      "flashcards": [
+        { "front": "Hypervisor definition?", "back": "A layer that abstracts hardware and creates/runs virtual machines." },
+        { "front": "Type 1 vs Type 2 hypervisor?", "back": "Type 1 runs directly on hardware; Type 2 runs on a host OS." },
+        { "front": "SDN data plane?", "back": "Forwards traffic." },
+        { "front": "Northbound vs southbound APIs?", "back": "Northbound connects apps to controller; southbound connects controller to devices." },
+        { "front": "APIC-EM Path Trace purpose?", "back": "Visualizes traffic paths and helps detect ACL issues." }
+      ],
+      "keyPorts": [],
+      "keyProtocols": ["SDN", "OpenFlow", "Northbound API", "Southbound API", "APIC-EM"]
+    }
+  ]
+}
